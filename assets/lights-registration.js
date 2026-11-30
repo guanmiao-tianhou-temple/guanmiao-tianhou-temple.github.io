@@ -9,7 +9,7 @@
       const message = panel.querySelector('[data-registration-status]');
       const link = panel.querySelector('[data-registration-link]');
       message.textContent = open
-        ? '線上點燈已開放登記。送出後請等候廟方確認名額，再依通知繳費。'
+        ? '線上點燈已開放登記。登記後請於期限繳費，並依網頁說明進行繳費確認。'
         : '線上點燈將於 2026 年 11 月 30 日凌晨 0 時（台灣時間）開放登記。';
       link.hidden = !open;
       if (open) link.href = registrationUrl;
