@@ -4,9 +4,11 @@ const resultNote=document.querySelector('#result-note');
 const result=document.querySelector('#result');
 const options=document.querySelector('#lamps');
 const money=new Intl.NumberFormat('zh-TW');
-const affected={羊:'值太歲',牛:'正沖／刑太歲',龍:'偏沖',狗:'偏沖／刑破',鼠:'害太歲'};
+const affected={"羊":"值太歲（本命年）","牛":"沖太歲／刑太歲（丑未相沖且帶刑）","狗":"刑太歲／破太歲（戌未相刑、相破）","鼠":"害太歲（子未相害）"};
+const zodiacGuidance={"羊":"宜守成穩健，避免衝動投資與過度勞累。","牛":"轉職、搬家或大額理財前，宜審慎評估。","狗":"合約與帳目宜多確認，計畫可預留調整空間。","鼠":"人際溝通與合作宜多確認，言行謹慎。"};
+const dragonNote="部分宮廟或命理師將屬龍列為偏沖，供民俗參考。";
 const lamps=[
-  ['太歲燈',500,'犯太歲時可參考。','basic','tai-sui'],
+  ['太歲燈',500,'丁未年主要生肖為羊、牛、狗、鼠。屬龍另列偏沖參考。','basic','tai-sui'],
   ['媽祖燈',500,'向媽祖祈求平安順遂。','basic','peace family love travel'],
   ['文昌燈',300,'祈求學業、考試與進修順利。','basic','study'],
   ['光明燈',300,'祈求前途光明、事業順利。','basic','work peace travel fortune'],
@@ -99,8 +101,8 @@ quiz.addEventListener('submit',event=>{
   const picks=goals.has('all') ? ranked : ranked.some(item=>item.score)
     ? ranked.filter(item=>item.score).slice(0,4) : ranked.filter(item=>item.lamp[0]!=='太歲燈').slice(0,3);
   resultNote.textContent=affected[zodiac]
-    ? zodiac+'年生肖在丁未年為'+affected[zodiac]+'，可參考太歲燈（500 元）。'
-    : '以下是為「'+values.get('person')+'」祈福可參考的燈種。';
+    ? '屬'+zodiac+'：'+affected[zodiac]+'。'+zodiacGuidance[zodiac]+'可參考太歲燈（500 元）。'
+    : (zodiac==='龍'?dragonNote:'')+'以下是為「'+values.get('person')+'」祈福可參考的燈種。';
   options.replaceChildren(...picks.map(({lamp})=>makeLampCard(lamp,true)));
   result.hidden=false;
   result.focus();
